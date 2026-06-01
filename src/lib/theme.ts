@@ -1,4 +1,6 @@
 export type ThemeId =
+  | 'deadpixel'
+  | 'deadpixel-light'
   | 'claude-nous'
   | 'claude-nous-light'
   | 'matrix'
@@ -18,6 +20,18 @@ export const THEMES: Array<{
   description: string
   icon: string
 }> = [
+  {
+    id: 'deadpixel',
+    label: 'Dead Pixel',
+    description: 'Mono research terminal — charcoal, mint signal, monospace',
+    icon: '▰',
+  },
+  {
+    id: 'deadpixel-light',
+    label: 'Dead Pixel Light',
+    description: 'Paper-gray terminal with deep mint accents',
+    icon: '▱',
+  },
   {
     id: 'claude-nous',
     label: 'Nous',
@@ -93,12 +107,13 @@ export const THEMES: Array<{
 ]
 
 const STORAGE_KEY = 'claude-theme'
-const DEFAULT_THEME: ThemeId = 'claude-nous'
+const DEFAULT_THEME: ThemeId = 'deadpixel'
 const THEME_SET = new Set<ThemeId>(THEMES.map((theme) => theme.id))
 const LIGHT_THEME_MAP: Record<
   Exclude<ThemeId, `${string}-light`>,
   Extract<ThemeId, `${string}-light`>
 > = {
+  deadpixel: 'deadpixel-light',
   'claude-nous': 'claude-nous-light',
   matrix: 'matrix-light',
   'claude-official': 'claude-official-light',
@@ -110,6 +125,7 @@ const DARK_THEME_MAP: Record<
   Extract<ThemeId, `${string}-light`>,
   Exclude<ThemeId, `${string}-light`>
 > = {
+  'deadpixel-light': 'deadpixel',
   'claude-nous-light': 'claude-nous',
   'matrix-light': 'matrix',
   'claude-official-light': 'claude-official',
@@ -119,6 +135,7 @@ const DARK_THEME_MAP: Record<
 }
 
 const LIGHT_THEMES = new Set<ThemeId>([
+  'deadpixel-light',
   'claude-nous-light',
   'matrix-light',
   'claude-official-light',

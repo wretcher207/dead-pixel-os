@@ -1,5 +1,6 @@
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
+  AiBrain01Icon,
   ArrowDown01Icon,
   ArrowLeft01Icon,
   ArrowRight01Icon,
@@ -583,12 +584,13 @@ function ChatSidebarComponent({
   const isTerminalActive = pathname === '/terminal'
   const isJobsActive = pathname === '/jobs'
   const isMemoryActive = pathname === '/memory'
+  const isHonchoActive = pathname === '/honcho'
   const isTasksActive = pathname === '/tasks'
   const isConductorActive = pathname === '/conductor'
   const isOperationsActive = pathname === '/operations'
   const isSwarmActive = pathname === '/swarm' || pathname === '/swarm2'
   const mainRoutes = ['/chat', '/new', '/files', '/terminal']
-  const knowledgeRoutes = ['/memory', '/skills']
+  const knowledgeRoutes = ['/honcho', '/memory', '/skills']
   const systemRoutes = ['/settings', '/logs']
 
   useEffect(() => {
@@ -849,6 +851,13 @@ function ChatSidebarComponent({
   ]
 
   const knowledgeItems: Array<NavItemDef> = [
+    {
+      kind: 'link',
+      to: '/honcho',
+      icon: AiBrain01Icon,
+      label: 'Honcho',
+      active: isHonchoActive,
+    },
     {
       kind: 'link',
       to: '/memory',
