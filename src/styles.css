@@ -1531,3 +1531,9 @@ code {
    Tailwind oklch values and .system dark mode overrides.
    ═══════════════════════════════════════════════════════════════════ */
 @import './scifi-theme.css';
+
+/* ════════════════════════════════════════════════════════════════════
+   Dead Pixel — mono research-terminal theme (Dead Pixel OS default).
+   Imported last so its [data-theme='deadpixel'] remaps take precedence.
+   ═══════════════════════════════════════════════════════════════════ */
+@import './deadpixel-theme.css';

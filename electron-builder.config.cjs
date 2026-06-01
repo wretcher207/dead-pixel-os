@@ -1,7 +1,7 @@
 module.exports = {
   appId: 'com.hermesworkspace.app',
-  productName: 'hermes-workspace',
-  copyright: 'Copyright © 2026 hermes-workspace',
+  productName: 'Dead Pixel OS',
+  copyright: 'Copyright © 2026 Dead Pixel Design',
   icon: 'assets/icon.png',
   directories: {
     output: 'release',

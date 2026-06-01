@@ -1,0 +1,340 @@
+/* ════════════════════════════════════════════════════════════════════
+  Dead Pixel — mono research-terminal theme  (Dead Pixel OS default)
+  Palette extracted from plasticlabs.ai:
+    charcoal #191919 · gray #e2e2e2 · muted #808080 · mint accent #c0ffe1
+  Aesthetic: flat, crisp, monospace. No neon glow — hard edges, hairline
+  borders, terminal calm. Light variant inverts to #e2e2e2 paper.
+  ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Dead Pixel Dark ────────────────────────────────────────────────── */
+[data-theme='deadpixel'] {
+  color-scheme: dark !important;
+
+  --theme-bg: #191919;
+  --theme-sidebar: #141414;
+  --theme-panel: #1e1e1e;
+  --theme-card: #222222;
+  --theme-card2: #2a2a2a;
+  --theme-border: #333333;
+  --theme-border-subtle: #262626;
+  --theme-text: #e2e2e2;
+  --theme-muted: #808080;
+  --theme-shadow-1: 0 1px 0 rgba(0, 0, 0, 0.5);
+  --theme-shadow-2: 0 2px 12px rgba(0, 0, 0, 0.55);
+  --theme-shadow-3: 0 12px 40px rgba(0, 0, 0, 0.65);
+  --theme-glass: rgba(25, 25, 25, 0.92);
+  --theme-focus: #c0ffe1;
+  --theme-accent: #c0ffe1;
+  --theme-accent-secondary: #8fe6c2;
+  --theme-accent-subtle: rgba(192, 255, 225, 0.08);
+  --theme-accent-border: rgba(192, 255, 225, 0.28);
+  --theme-active: #d4ffe9;
+  --theme-link: #c0ffe1;
+  --theme-success: #c0ffe1;
+  --theme-warning: #e5c07b;
+  --theme-danger: #e06c75;
+  --theme-stripe: rgba(51, 51, 51, 0.35);
+  --theme-header-bg: #141414;
+  --theme-header-border: #333333;
+  --chat-user-bg: #232323;
+  --chat-user-border: rgba(192, 255, 225, 0.22);
+  --chat-user-foreground: #e2e2e2;
+  --chat-assistant-bg: #1e1e1e;
+  --chat-assistant-border: #262626;
+  --chat-assistant-foreground: #e2e2e2;
+  --composer-bg: #141414;
+  --composer-border: #333333;
+  --composer-placeholder: #808080;
+  --tool-card-bg: #1e1e1e;
+  --tool-card-border: #333333;
+  --tool-card-title: #e2e2e2;
+  --tool-card-muted: #808080;
+  --code-bg: #111111;
+  --code-border: #262626;
+  --code-foreground: #c0ffe1;
+  --theme-input: #141414;
+}
+
+/* ── Dead Pixel Light ───────────────────────────────────────────────── */
+[data-theme='deadpixel-light'] {
+  color-scheme: light !important;
+
+  --theme-bg: #e2e2e2;
+  --theme-sidebar: #d8d8d8;
+  --theme-panel: #dcdcdc;
+  --theme-card: #f0f0f0;
+  --theme-card2: #d2d2d2;
+  --theme-border: #b8b8b8;
+  --theme-border-subtle: #cccccc;
+  --theme-text: #191919;
+  --theme-muted: #6a6a6a;
+  --theme-shadow-1: 0 1px 0 rgba(25, 25, 25, 0.08);
+  --theme-shadow-2: 0 2px 12px rgba(25, 25, 25, 0.1);
+  --theme-shadow-3: 0 12px 40px rgba(25, 25, 25, 0.14);
+  --theme-glass: rgba(226, 226, 226, 0.92);
+  --theme-focus: #0f9d6b;
+  --theme-accent: #0f9d6b;
+  --theme-accent-secondary: #12b27a;
+  --theme-accent-subtle: rgba(15, 157, 107, 0.1);
+  --theme-accent-border: rgba(15, 157, 107, 0.28);
+  --theme-active: #0c8259;
+  --theme-link: #0f9d6b;
+  --theme-success: #0f9d6b;
+  --theme-warning: #9a6b00;
+  --theme-danger: #b3261e;
+  --theme-stripe: rgba(184, 184, 184, 0.4);
+  --theme-header-bg: #d8d8d8;
+  --theme-header-border: #b8b8b8;
+  --chat-user-bg: #d0ece0;
+  --chat-user-border: rgba(15, 157, 107, 0.3);
+  --chat-user-foreground: #191919;
+  --chat-assistant-bg: #ededed;
+  --chat-assistant-border: #cccccc;
+  --chat-assistant-foreground: #191919;
+  --composer-bg: #f0f0f0;
+  --composer-border: #b8b8b8;
+  --composer-placeholder: #6a6a6a;
+  --tool-card-bg: #e6e6e6;
+  --tool-card-border: #b8b8b8;
+  --tool-card-title: #191919;
+  --tool-card-muted: #6a6a6a;
+  --code-bg: #d8d8d8;
+  --code-border: #b8b8b8;
+  --code-foreground: #0c5c40;
+  --theme-input: #f0f0f0;
+}
+
+/* ── Monospace identity — the Plastic Labs signature ────────────────── */
+[data-theme='deadpixel'],
+[data-theme='deadpixel-light'] {
+  --font-mono-stack: 'Roboto Mono', ui-monospace, 'SF Mono', 'JetBrains Mono',
+    'Departure Mono', Menlo, Consolas, monospace;
+}
+[data-theme='deadpixel'] body,
+[data-theme='deadpixel-light'] body {
+  font-family: var(--font-mono-stack);
+  letter-spacing: -0.01em;
+}
+
+/* ── Body bg/color overrides ────────────────────────────────────────── */
+[data-theme='deadpixel'] html,
+[data-theme='deadpixel'] body,
+[data-theme='deadpixel'] #root,
+[data-theme='deadpixel'] .dark {
+  background-color: var(--theme-bg);
+  color: var(--theme-text);
+}
+[data-theme='deadpixel-light'] html,
+[data-theme='deadpixel-light'] body,
+[data-theme='deadpixel-light'] #root,
+[data-theme='deadpixel-light'] .light {
+  background-color: var(--theme-bg);
+  color: var(--theme-text);
+}
+
+/* ── Tailwind primary token remaps — dark ───────────────────────────── */
+[data-theme='deadpixel'] {
+  --color-primary-50: var(--theme-panel) !important;
+  --color-primary-100: var(--theme-card) !important;
+  --color-primary-200: var(--theme-border-subtle) !important;
+  --color-primary-300: var(--theme-border) !important;
+  --color-primary-400: var(--theme-muted) !important;
+  --color-primary-500: var(--theme-muted) !important;
+  --color-primary-600: var(--theme-muted) !important;
+  --color-primary-700: var(--theme-text) !important;
+  --color-primary-800: var(--theme-text) !important;
+  --color-primary-900: var(--theme-text) !important;
+  --color-primary-950: var(--theme-text) !important;
+  --color-surface: var(--theme-bg) !important;
+  --color-surface-deep: var(--theme-bg) !important;
+  --color-ink: var(--theme-text) !important;
+  --color-accent-400: var(--theme-accent-secondary) !important;
+  --color-accent-500: var(--theme-accent) !important;
+  --color-accent-600: var(--theme-accent) !important;
+}
+
+/* ── Tailwind primary token remaps — light ──────────────────────────── */
+[data-theme='deadpixel-light'] {
+  --color-primary-50: var(--theme-card) !important;
+  --color-primary-100: var(--theme-card2) !important;
+  --color-primary-200: var(--theme-border) !important;
+  --color-primary-300: var(--theme-border-subtle) !important;
+  --color-primary-400: var(--theme-muted) !important;
+  --color-primary-500: var(--theme-muted) !important;
+  --color-primary-600: var(--theme-muted) !important;
+  --color-primary-700: var(--theme-text) !important;
+  --color-primary-800: var(--theme-text) !important;
+  --color-primary-900: var(--theme-text) !important;
+  --color-primary-950: var(--theme-text) !important;
+  --color-surface: var(--theme-bg) !important;
+  --color-surface-deep: var(--theme-bg) !important;
+  --color-ink: var(--theme-text) !important;
+  --color-accent-400: var(--theme-accent-secondary) !important;
+  --color-accent-500: var(--theme-accent) !important;
+  --color-accent-600: var(--theme-accent) !important;
+  --color-white: var(--theme-card) !important;
+}
+
+/* ── Dark: crisp hairline focus ring (no glow) ──────────────────────── */
+[data-theme='deadpixel'] :focus-visible {
+  outline-color: var(--theme-accent-border);
+}
+
+/* ── Dark: semantic remaps so badges/usage meters stay readable ─────── */
+/* amber → muted gold */
+[data-theme='deadpixel'] {
+  --color-amber-50: #1a1710 !important;
+  --color-amber-100: #2e2818 !important;
+  --color-amber-200: #4a4024 !important;
+  --color-amber-300: #6b5d34 !important;
+  --color-amber-400: #8a7a44 !important;
+  --color-amber-500: #c4a24e !important;
+  --color-amber-600: #d8b65e !important;
+  --color-amber-700: #e5c07b !important;
+  --color-amber-800: #f0d9a8 !important;
+  --color-amber-900: #f7e9cc !important;
+  --color-amber-950: #fbf3e0 !important;
+}
+/* red → muted crimson */
+[data-theme='deadpixel'] {
+  --color-red-50: #1a0e0e !important;
+  --color-red-100: #341515 !important;
+  --color-red-200: #5c2222 !important;
+  --color-red-300: #8a3232 !important;
+  --color-red-400: #b34444 !important;
+  --color-red-500: #e06c75 !important;
+  --color-red-600: #e88a91 !important;
+  --color-red-700: #f0a8ad !important;
+  --color-red-800: #f7cdd0 !important;
+  --color-red-900: #fbe2e4 !important;
+  --color-red-950: #fef2f3 !important;
+}
+/* emerald → mint */
+[data-theme='deadpixel'] {
+  --color-emerald-50: #0e1a15 !important;
+  --color-emerald-100: #153326 !important;
+  --color-emerald-200: #1c523a !important;
+  --color-emerald-300: #247a52 !important;
+  --color-emerald-400: #4fb088 !important;
+  --color-emerald-500: #c0ffe1 !important;
+  --color-emerald-600: #cfffe8 !important;
+  --color-emerald-700: #ddffee !important;
+  --color-emerald-800: #ecfff5 !important;
+  --color-emerald-900: #f4fffa !important;
+  --color-emerald-950: #f9fffc !important;
+}
+/* yellow → warm gold (distinct from amber) */
+[data-theme='deadpixel'] {
+  --color-yellow-50: #1a1810 !important;
+  --color-yellow-100: #2e2a14 !important;
+  --color-yellow-200: #4a4220 !important;
+  --color-yellow-300: #6b602c !important;
+  --color-yellow-400: #8a7c38 !important;
+  --color-yellow-500: #c0a83a !important;
+  --color-yellow-600: #d4bc50 !important;
+  --color-yellow-700: #e5d27e !important;
+  --color-yellow-800: #f0e3a8 !important;
+  --color-yellow-900: #f7f0cc !important;
+  --color-yellow-950: #fbf8e6 !important;
+}
+/* neutral → grayscale (true mono) */
+[data-theme='deadpixel'] {
+  --color-neutral-50: #ededed !important;
+  --color-neutral-100: #dcdcdc !important;
+  --color-neutral-200: #b8b8b8 !important;
+  --color-neutral-300: #969696 !important;
+  --color-neutral-400: #6e6e6e !important;
+  --color-neutral-500: #545454 !important;
+  --color-neutral-600: #3f3f3f !important;
+  --color-neutral-700: #2e2e2e !important;
+  --color-neutral-800: #222222 !important;
+  --color-neutral-900: #1a1a1a !important;
+  --color-neutral-950: #111111 !important;
+  --color-white: #1e1e1e !important;
+}
+
+/* ── Dark: selected menu items (inline-styled MenuItem override) ────── */
+[data-theme='deadpixel'] .bg-amber-100 {
+  background-color: var(--theme-accent-subtle) !important;
+  color: var(--theme-accent) !important;
+}
+[data-theme='deadpixel'] .bg-amber-100 .text-amber-800,
+[data-theme='deadpixel'] .bg-amber-100 .text-amber-600,
+[data-theme='deadpixel'] .bg-amber-100 .text-primary-600,
+[data-theme='deadpixel'] .bg-amber-100 .text-primary-300 {
+  color: var(--theme-accent) !important;
+}
+
+/* ── Dark: active tab indicator ─────────────────────────────────────── */
+[data-theme='deadpixel'] .bg-primary-50 > button.bg-primary-100 {
+  background-color: var(--theme-accent-subtle) !important;
+  color: var(--theme-accent) !important;
+  box-shadow: inset 0 -2px 0 var(--theme-accent) !important;
+}
+
+/* ── Light: semantic remaps ─────────────────────────────────────────── */
+[data-theme='deadpixel-light'] {
+  --color-amber-50: #f5f0e0 !important;
+  --color-amber-100: #ebe0c0 !important;
+  --color-amber-200: #d8c890 !important;
+  --color-amber-300: #c4a860 !important;
+  --color-amber-400: #a88a30 !important;
+  --color-amber-500: #9a6b00 !important;
+  --color-amber-600: #7e5700 !important;
+  --color-amber-700: #614300 !important;
+  --color-amber-800: #463100 !important;
+  --color-amber-900: #2e2000 !important;
+  --color-amber-950: #1a1200 !important;
+  --color-red-50: #fbe8e8 !important;
+  --color-red-100: #f7d0d0 !important;
+  --color-red-200: #efa8a8 !important;
+  --color-red-300: #e58080 !important;
+  --color-red-400: #d05050 !important;
+  --color-red-500: #b3261e !important;
+  --color-red-600: #9a1f18 !important;
+  --color-red-700: #771813 !important;
+  --color-red-800: #56110d !important;
+  --color-red-900: #3a0b08 !important;
+  --color-red-950: #240605 !important;
+  --color-emerald-50: #e4f5ec !important;
+  --color-emerald-100: #c8ebd8 !important;
+  --color-emerald-200: #9cd8b8 !important;
+  --color-emerald-300: #6cc498 !important;
+  --color-emerald-400: #34a874 !important;
+  --color-emerald-500: #0f9d6b !important;
+  --color-emerald-600: #0c8259 !important;
+  --color-emerald-700: #096645 !important;
+  --color-emerald-800: #064a32 !important;
+  --color-emerald-900: #043121 !important;
+  --color-emerald-950: #021f15 !important;
+  --color-neutral-50: #f0f0f0 !important;
+  --color-neutral-100: #e2e2e2 !important;
+  --color-neutral-200: #cccccc !important;
+  --color-neutral-300: #b0b0b0 !important;
+  --color-neutral-400: #909090 !important;
+  --color-neutral-500: #6a6a6a !important;
+  --color-neutral-600: #545454 !important;
+  --color-neutral-700: #3f3f3f !important;
+  --color-neutral-800: #2a2a2a !important;
+  --color-neutral-900: #1a1a1a !important;
+  --color-neutral-950: #0d0d0d !important;
+}
+
+/* ── Light: selected menu items ─────────────────────────────────────── */
+[data-theme='deadpixel-light'] .bg-amber-100 {
+  background-color: var(--theme-accent-subtle) !important;
+  color: var(--theme-accent) !important;
+}
+[data-theme='deadpixel-light'] .bg-amber-100 .text-amber-800,
+[data-theme='deadpixel-light'] .bg-amber-100 .text-amber-600,
+[data-theme='deadpixel-light'] .bg-amber-100 .text-primary-600,
+[data-theme='deadpixel-light'] .bg-amber-100 .text-primary-300 {
+  color: var(--theme-accent) !important;
+}
+
+/* ── Light: active tab indicator ────────────────────────────────────── */
+[data-theme='deadpixel-light'] .bg-primary-50 > button.bg-primary-100 {
+  background-color: var(--theme-accent-subtle) !important;
+  color: var(--theme-accent) !important;
+  box-shadow: inset 0 -2px 0 var(--theme-accent) !important;
+}
